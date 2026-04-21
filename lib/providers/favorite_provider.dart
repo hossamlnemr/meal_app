@@ -1,30 +1,43 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:meal_app/models/meal.dart';
+import 'package:meal_app/data/dummy_data.dart';
+import 'storage_provider.dart';
 
-class FavoriteMealsNotifier extends StateNotifier<List<Meal>>{
-  FavoriteMealsNotifier():super([]);
-bool toggleMealFav(Meal meal){
-final isExisting=state.contains(meal);
-
-if (isExisting){
-  
-   // state.remove(meal);
- state=state.where((element) => element.id != meal.id).toList();
-//_showmessage('meal has deleted from favorite');
-return false;
-  
-}
-  else{
-   state=[...state,meal];
-      //state.add(meal);
-  return true;
-//_showmessage('meal has added to favorite');
+class FavoriteMealsNotifier extends StateNotifier<List<Meal>> {
+  FavoriteMealsNotifier(this._prefs) : super([]) {
+    _loadFavorites();
   }
- }
 
+  final SharedPreferences _prefs;
 
+  void _loadFavorites() {
+    final favIds = _prefs.getStringList('favoriteIds') ?? [];
+    state = dummyMeals.where((meal) => favIds.contains(meal.id)).toList();
+  }
+
+  void _saveFavorites() {
+    final ids = state.map((meal) => meal.id).toList();
+    _prefs.setStringList('favoriteIds', ids);
+  }
+
+  bool toggleMealFav(Meal meal) {
+    final isExisting = state.any((m) => m.id == meal.id);
+
+    if (isExisting) {
+      state = state.where((element) => element.id != meal.id).toList();
+      _saveFavorites();
+      return false;
+    } else {
+      state = [...state, meal];
+      _saveFavorites();
+      return true;
+    }
+  }
 }
 
-final favoritemealprovider=StateNotifierProvider<FavoriteMealsNotifier,List<Meal>>((ref) {
-  return FavoriteMealsNotifier()  ;
+final favoritemealprovider =
+    StateNotifierProvider<FavoriteMealsNotifier, List<Meal>>((ref) {
+  final prefs = ref.watch(sharedPreferencesProvider);
+  return FavoriteMealsNotifier(prefs);
 });
