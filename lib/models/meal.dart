@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 enum Complexity {
   simple,
   challenging,
@@ -40,4 +42,46 @@ class Meal {
   final bool isLactoseFree;
   final bool isVegan;
   final bool isVegetarian;
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'categories': categories,
+      'title': title,
+      'imageUrl': imageUrl,
+      'ingredients': ingredients,
+      'steps': steps,
+      'duration': duration,
+      'complexity': complexity.index,
+      'affordability': affordability.index,
+      'isGlutenFree': isGlutenFree,
+      'isLactoseFree': isLactoseFree,
+      'isVegan': isVegan,
+      'isVegetarian': isVegetarian,
+    };
+  }
+
+  factory Meal.fromJson(Map<String, dynamic> json) {
+    return Meal(
+      id: json['id'] as String,
+      categories: List<String>.from(json['categories']),
+      title: json['title'] as String,
+      imageUrl: json['imageUrl'] as String,
+      ingredients: List<String>.from(json['ingredients']),
+      steps: List<String>.from(json['steps']),
+      duration: json['duration'] as int,
+      complexity: Complexity.values[json['complexity'] as int],
+      affordability: Affordability.values[json['affordability'] as int],
+      isGlutenFree: json['isGlutenFree'] as bool,
+      isLactoseFree: json['isLactoseFree'] as bool,
+      isVegan: json['isVegan'] as bool,
+      isVegetarian: json['isVegetarian'] as bool,
+    );
+  }
+
+  String toJsonString() => jsonEncode(toJson());
+
+  factory Meal.fromJsonString(String jsonString) {
+    return Meal.fromJson(jsonDecode(jsonString) as Map<String, dynamic>);
+  }
 }
