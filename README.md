@@ -1,16 +1,29 @@
-# meal_app
+# Meal App
 
-A new Flutter project.
+### ✨ Main Features
 
-## Getting Started
+- 📁 **Browse Recipes by Categories** مع عرض Meal of the Day.
+- ➕ **Add Custom Meals** وإنشاء وصفات جديدة بالكامل من داخل التطبيق.
+- 🔍 **Real-time Search** للبحث الفوري داخل جميع الوصفات.
+- ❤️ **Favorites System** لحفظ وإدارة الوصفات المفضلة.
+- 🥗 **Smart Filters** لتصفية الوصفات حسب:
+  - Gluten-Free
+  - Lactose-Free
+  - Vegan
+  - Vegetarian
+- ⭐ **Recipe Rating System** لتقييم الوصفات باستخدام النجوم.
+- 🛒 **Shopping List** لإضافة مكونات أي وصفة تلقائيًا إلى قائمة التسوق.
+- 📅 **Weekly Meal Planner** لتنظيم وجبات الإفطار والغداء والعشاء لكل يوم من أيام الأسبوع.
+- 📤 **Share Meals** لمشاركة الوصفات مع الأصدقاء عبر أي تطبيق.
+- 📊 **Statistics & Insights** لعرض إحصائيات تفصيلية عن استخدام التطبيق.
+- 🌙☀️ **Dark Mode & Light Mode**.
+- 🌍 **Localization (Arabic & English)** مع دعم اللغتين العربية والإنجليزية.
+- 👋 **Interactive Onboarding** لتجربة ترحيبية للمستخدم الجديد.
+- 💾 **Local Data Persistence** لحفظ جميع البيانات محليًا بحيث لا تضيع بعد إغلاق التطبيق.
 
-This project is a starting point for a Flutter application.
+### 🛠️ Additional Highlights
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- تصميم عصري وسهل الاستخدام (Modern UI/UX).
+- أداء سريع واستجابة سلسة.
+- إدارة حالة التطبيق بشكل احترافي.
+- قابلية التوسع لإضافة مزايا مستقبلية مثل تسجيل الدخول أو المزامنة السحابية.
