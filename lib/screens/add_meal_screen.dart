@@ -168,7 +168,7 @@ class _AddMealScreenState extends ConsumerState<AddMealScreen> {
                 children: availableCategories.map((cat) {
                   final isSelected = _selectedCategories.contains(cat.id);
                   return FilterChip(
-                    label: Text(cat.title),
+                    label: Text(categoryTitle(cat.id, ref.watch(localeProvider))),
                     selected: isSelected,
                     selectedColor: cat.color.withOpacity(0.5),
                     onSelected: (selected) {

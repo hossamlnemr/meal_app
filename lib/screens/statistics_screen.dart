@@ -35,7 +35,7 @@ class StatisticsScreen extends ConsumerWidget {
       }
     });
     final topCatName = topCatId != null
-        ? availableCategories.firstWhere((c) => c.id == topCatId).title
+        ? categoryTitle(topCatId!, ref.watch(localeProvider))
         : tr('na', ref);
 
     String? highestRatedName;
@@ -171,7 +171,7 @@ class StatisticsScreen extends ConsumerWidget {
                             children: [
                               SizedBox(
                                 width: 80,
-                                child: Text(cat.title, style: const TextStyle(fontSize: 12), overflow: TextOverflow.ellipsis),
+                                child: Text(categoryTitle(cat.id, ref.watch(localeProvider)), style: const TextStyle(fontSize: 12), overflow: TextOverflow.ellipsis),
                               ),
                               const SizedBox(width: 8),
                               Expanded(

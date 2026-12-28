@@ -13,19 +13,19 @@ class MealDetail extends ConsumerWidget {
   const MealDetail({super.key, required this.meal});
   final Meal meal;
 
-  void _shareMeal() {
+  void _shareMeal(String locale) {
     final text = '''
 🍽️ ${meal.title}
 
-⏱️ Duration: ${meal.duration} min
+⏱️ ${trWithLocale('duration_min', locale)}: ${meal.duration} ${trWithLocale('min', locale)}
 
-📝 Ingredients:
+📝 ${trWithLocale('ingredients', locale)}:
 ${meal.ingredients.map((i) => '• $i').join('\n')}
 
-👨‍🍳 Steps:
+👨‍🍳 ${trWithLocale('steps', locale)}:
 ${meal.steps.asMap().entries.map((e) => '${e.key + 1}. ${e.value}').join('\n')}
 
-Shared from Meal App 🍴
+${trWithLocale('app_title', locale)} 🍴
 ''';
     SharePlus.instance.share(ShareParams(text: text));
   }
@@ -42,7 +42,7 @@ Shared from Meal App 🍴
         title: Text(meal.title),
         actions: [
           IconButton(
-            onPressed: _shareMeal,
+            onPressed: () => _shareMeal(ref.read(localeProvider)),
             icon: const Icon(Icons.share),
             tooltip: tr('share', ref),
           ),
