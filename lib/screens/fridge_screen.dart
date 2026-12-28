@@ -261,7 +261,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
           ),
         ],
     );
-    if (embedded) return content;
+    if (widget.embedded) return content;
     return Scaffold(
       appBar: AppBar(
         title: Text(tr('fridge_title', ref)),
