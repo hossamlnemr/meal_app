@@ -18,7 +18,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/960px-Egyptian_food_Koshary.jpg',
     ingredients: [
       RecipeIngredient(name: 'أرز', quantity: '2 كوب', substitutes: ['أرز بسمتي']),
       RecipeIngredient(name: 'عدس بجبة', quantity: '1 كوب'),
@@ -80,7 +80,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1599921841143-819065a55cc6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/61/EgFoodLentilSoup.jpg',
     ingredients: [
       RecipeIngredient(name: 'عدس أصفر', quantity: '2 كوب'),
       RecipeIngredient(name: 'جزر', quantity: '1 حبة'),
@@ -139,7 +139,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Foul_Medamas.jpg/960px-Foul_Medamas.jpg',
     ingredients: [
       RecipeIngredient(name: 'فول مدمس', quantity: '2 كوب'),
       RecipeIngredient(name: 'ليمون', quantity: '1 حبة', substitutes: ['خل']),
@@ -167,7 +167,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Fava_falafel_%286138972309%29.jpg/960px-Fava_falafel_%286138972309%29.jpg',
     ingredients: [
       RecipeIngredient(name: 'فول مدشوش', quantity: '2 كوب منقوع'),
       RecipeIngredient(name: 'بصل', quantity: '1 حبة'),
@@ -197,7 +197,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1626844131082-256783844137?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/ed/Eggplant_stew.jpg',
     ingredients: [
       RecipeIngredient(name: 'باذنجان', quantity: '1 كجم'),
       RecipeIngredient(name: 'طماطم', quantity: '4 حبات', substitutes: ['صلصة طماطم مخففة']),
@@ -226,7 +226,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/French_Fries_with_Ketchup_02.jpg/960px-French_Fries_with_Ketchup_02.jpg',
     ingredients: [
       RecipeIngredient(name: 'بطاطس', quantity: '1 كجم'),
       RecipeIngredient(name: 'زيت', quantity: 'للقلي'),
@@ -278,7 +278,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%D8%B7%D8%A8%D9%82_%D8%B4%D9%83%D8%B4%D9%88%D9%83%D8%A9.JPG/960px-%D8%B7%D8%A8%D9%82_%D8%B4%D9%83%D8%B4%D9%88%D9%83%D8%A9.JPG',
     ingredients: [
       RecipeIngredient(name: 'بيض', quantity: '6 حبات', substitutes: ['بدون بيض مع زيادة الدقيق']),
       RecipeIngredient(name: 'طماطم', quantity: '4 حبات', substitutes: ['صلصة طماطم مخففة']),
@@ -581,7 +581,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Molokheya_hi_res.JPG/960px-Molokheya_hi_res.JPG',
     ingredients: [
       RecipeIngredient(name: 'ملوخية', quantity: '500 جم مفرومة'),
       RecipeIngredient(name: 'شوربة', quantity: '3 كوب', substitutes: ['ماء مع مكعب مرقة']),
@@ -692,7 +692,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/%D8%B7%D8%A8%D9%82_%D9%83%D8%A8%D8%AF%D8%A9_%D9%88%D8%B3%D9%84%D8%B7%D8%A9.jpg/960px-%D8%B7%D8%A8%D9%82_%D9%83%D8%A8%D8%AF%D8%A9_%D9%88%D8%B3%D9%84%D8%B7%D8%A9.jpg',
     ingredients: [
       RecipeIngredient(name: 'كبدة', quantity: '500 جم', substitutes: ['كبدة فراخ']),
       RecipeIngredient(name: 'فلفل أخضر', quantity: '2 حبة', substitutes: ['فلفل ألوان']),
@@ -749,7 +749,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1626844131082-256783844137?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Egyptian_meatloaf.jpg/960px-Egyptian_meatloaf.jpg',
     ingredients: [
       RecipeIngredient(name: 'لحم مفروم', quantity: '500 جم'),
       RecipeIngredient(name: 'عيش بلدي', quantity: '4 أرغفة', substitutes: ['عيش شامي']),
@@ -807,7 +807,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1568158879083-c42860933254?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Mahshi_koromb.jpg/960px-Mahshi_koromb.jpg',
     ingredients: [
       RecipeIngredient(name: 'كرنب', quantity: '1 حبة كبيرة'),
       RecipeIngredient(name: 'أرز', quantity: '3 كوب', substitutes: ['أرز بسمتي']),
@@ -1038,7 +1038,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1626844131082-256783844137?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Homemade_fried_chicken_and_chips.jpg/960px-Homemade_fried_chicken_and_chips.jpg',
     ingredients: [
       RecipeIngredient(name: 'فراخ', quantity: '1 فرخة كاملة', substitutes: ['ديك رومي']),
       RecipeIngredient(name: 'بصل', quantity: '1 حبة'),
@@ -1123,7 +1123,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Classic_chicken_schnitzel_-_Schnitzel_%26_Co._2026-05-16.jpg/960px-Classic_chicken_schnitzel_-_Schnitzel_%26_Co._2026-05-16.jpg',
     ingredients: [
       RecipeIngredient(name: 'فراخ', quantity: '700 جم صدور', substitutes: ['ديك رومي']),
       RecipeIngredient(name: 'بيض', quantity: '2 حبة', substitutes: ['بدون بيض مع زيادة الدقيق']),
@@ -1316,7 +1316,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1626844131082-256783844137?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Pritong_Isda_%28Fried_Fish%29.jpg/960px-Pritong_Isda_%28Fried_Fish%29.jpg',
     ingredients: [
       RecipeIngredient(name: 'سمك', quantity: '1 كجم', substitutes: ['فيليه مجمد']),
       RecipeIngredient(name: 'دقيق', quantity: '1 كوب', substitutes: ['دقيق قمح كامل']),
@@ -1484,7 +1484,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1599921841143-819065a55cc6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Macarona_bechamel.jpg/960px-Macarona_bechamel.jpg',
     ingredients: [
       RecipeIngredient(name: 'مكرونة', quantity: '500 جم قلم'),
       RecipeIngredient(name: 'لحم مفروم', quantity: '400 جم'),
@@ -1982,7 +1982,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Egyptian-food-16.jpg/960px-Egyptian-food-16.jpg',
     ingredients: [
       RecipeIngredient(name: 'دقيق', quantity: '3 كوب', substitutes: ['دقيق قمح كامل']),
       RecipeIngredient(name: 'سمنة', quantity: 'نصف كوب', substitutes: ['زبدة', 'زيت']),
@@ -2220,7 +2220,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Hamburger_gn14.jpg/960px-Hamburger_gn14.jpg',
     ingredients: [
       RecipeIngredient(name: 'لحم مفروم', quantity: '600 جم'),
       RecipeIngredient(name: 'عيش برجر', quantity: '4 قطع'),
@@ -2251,7 +2251,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Margherita_pizza_on_plate.jpg/960px-Margherita_pizza_on_plate.jpg',
     ingredients: [
       RecipeIngredient(name: 'دقيق', quantity: '3 كوب', substitutes: ['دقيق قمح كامل']),
       RecipeIngredient(name: 'خميرة', quantity: 'ملعقة كبيرة', substitutes: ['بيكنج بودر']),
@@ -2309,7 +2309,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1599921841143-819065a55cc6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg/960px-Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg',
     ingredients: [
       RecipeIngredient(name: 'فراخ', quantity: '700 جم صدور', substitutes: ['ديك رومي']),
       RecipeIngredient(name: 'زبادي', quantity: '1 علبة', substitutes: ['لبن رايب']),
@@ -2767,7 +2767,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1568158879083-c42860933254?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sambusak_filled_with_bulgarit_cheese_and_pesto%2C_covered_with_za%27atar.jpg/960px-Sambusak_filled_with_bulgarit_cheese_and_pesto%2C_covered_with_za%27atar.jpg',
     ingredients: [
       RecipeIngredient(name: 'سمبوسك', quantity: '24 قطعة عجينة'),
       RecipeIngredient(name: 'جبنة بيضاء', quantity: '300 جم', substitutes: ['جبنة قريش']),
@@ -2849,7 +2849,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%D8%A3%D9%85_%D8%B9%D9%84%D9%8A.jpg/960px-%D8%A3%D9%85_%D8%B9%D9%84%D9%8A.jpg',
     ingredients: [
       RecipeIngredient(name: 'جلاش', quantity: '250 جم محمص'),
       RecipeIngredient(name: 'لبن', quantity: '4 كوب', substitutes: ['لبن بودرة مذاب في ماء']),
@@ -2877,7 +2877,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1599921841143-819065a55cc6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Kheer.jpg/960px-Kheer.jpg',
     ingredients: [
       RecipeIngredient(name: 'أرز', quantity: 'نصف كوب', substitutes: ['أرز بسمتي']),
       RecipeIngredient(name: 'لبن', quantity: '4 كوب', substitutes: ['لبن بودرة مذاب في ماء']),
@@ -2955,7 +2955,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Cheese_Soft_Konafah.jpg/960px-Cheese_Soft_Konafah.jpg',
     ingredients: [
       RecipeIngredient(name: 'كنافة', quantity: '500 جم'),
       RecipeIngredient(name: 'قشطة', quantity: '2 علبة', substitutes: ['كريمة خفق']),
@@ -3007,7 +3007,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Basboosa.jpg/960px-Basboosa.jpg',
     ingredients: [
       RecipeIngredient(name: 'سميد', quantity: '2 كوب'),
       RecipeIngredient(name: 'زبادي', quantity: '1 علبة', substitutes: ['لبن رايب']),
@@ -3737,7 +3737,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Lemon_Mint_Cooler_1.JPG/960px-Lemon_Mint_Cooler_1.JPG',
     ingredients: [
       RecipeIngredient(name: 'ليمون', quantity: '4 حبات', substitutes: ['خل']),
       RecipeIngredient(name: 'نعناع', quantity: 'حزمة'),
@@ -3763,7 +3763,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1626844131082-256783844137?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Glass_of_Mango_Juice.jpg/960px-Glass_of_Mango_Juice.jpg',
     ingredients: [
       RecipeIngredient(name: 'مانجو', quantity: '3 حبات'),
       RecipeIngredient(name: 'سكر', quantity: 'ربع كوب', substitutes: ['عسل']),
@@ -4060,7 +4060,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1568158879083-c42860933254?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/French_fries_cooked_in_an_air_fryer.jpg/960px-French_fries_cooked_in_an_air_fryer.jpg',
     ingredients: [
       RecipeIngredient(name: 'بطاطس', quantity: '1 كجم'),
       RecipeIngredient(name: 'زيت', quantity: 'ملعقة كبيرة'),
@@ -4086,7 +4086,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Taiwanese_Pepper_Salt_Chicken_Drumettes_%28%E9%B9%BD%E9%85%A5%E9%9B%9E%29.jpg/960px-Taiwanese_Pepper_Salt_Chicken_Drumettes_%28%E9%B9%BD%E9%85%A5%E9%9B%9E%29.jpg',
     ingredients: [
       RecipeIngredient(name: 'فراخ', quantity: '1 فرخة مقطعة', substitutes: ['ديك رومي']),
       RecipeIngredient(name: 'زبادي', quantity: '1 علبة', substitutes: ['لبن رايب']),
@@ -4381,7 +4381,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: true,
     isVegan: true,
-    imageUrl: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Salata_baladi.jpg/960px-Salata_baladi.jpg',
     ingredients: [
       RecipeIngredient(name: 'طماطم', quantity: '3 حبات', substitutes: ['صلصة طماطم مخففة']),
       RecipeIngredient(name: 'خيار', quantity: '2 حبة'),
