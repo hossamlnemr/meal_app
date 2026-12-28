@@ -4,7 +4,7 @@ import 'package:meal_app/models/meal.dart';
 import 'package:meal_app/providers/locale_provider.dart';
 
 class MealItem extends StatelessWidget {
-  const MealItem({super.key, required this.meal, required this.selectedit, this.rating, this.locale = 'en'});
+  const MealItem({super.key, required this.meal, required this.selectedit, this.rating, this.locale = 'ar'});
   final Meal meal;
   final double? rating;
   final String locale;

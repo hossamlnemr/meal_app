@@ -24,7 +24,7 @@ class CategoryGridItem extends ConsumerWidget {
         Navigator.of(context).push(
           MaterialPageRoute(
             builder: (ctx) => MealsScreen(
-              title: category.title,
+              title: categoryTitle(category.id, ref.watch(localeProvider)),
               meals: filteredMeals,
             ),
           ),
@@ -47,7 +47,7 @@ class CategoryGridItem extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              category.title,
+              categoryTitle(category.id, ref.watch(localeProvider)),
               style: Theme.of(context).textTheme.titleLarge!.copyWith(
                     color: Theme.of(context).colorScheme.onSurface,
                   ),
