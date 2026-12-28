@@ -41,6 +41,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>نستخدم المايك عشان تقول مكونات التلاجة بصوتك بدل الكتابة</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>نستخدم التعرف على الكلام لتحويل صوتك لمكونات مكتوبة</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
