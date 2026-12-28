@@ -5,6 +5,7 @@ import 'package:meal_app/providers/favorite_provider.dart';
 import 'package:meal_app/providers/locale_provider.dart';
 import 'package:meal_app/providers/theme_provider.dart';
 import 'package:meal_app/screens/add_meal_screen.dart';
+import 'package:meal_app/screens/fridge_screen.dart';
 import 'package:meal_app/screens/cates_screen.dart';
 import 'package:meal_app/screens/meal_planner_screen.dart';
 import 'package:meal_app/screens/meals_screen.dart';
@@ -79,7 +80,10 @@ class _TapsScreenState extends ConsumerState<TapsScreen> {
     Widget activePage = CategoriesScreen(availableMeals: availableMeals);
     var activePageTitle = tr('pick_category', ref);
 
-    if (_selectedPageIndex == 1) {
+    if (_selectedPageIndex == 2) {
+      activePage = const FridgeScreen(embedded: true);
+      activePageTitle = tr('fridge', ref);
+    } else if (_selectedPageIndex == 1) {
       final List<Meal> favoriteMeal = ref.watch(favoritemealprovider);
       activePage = MealsScreen(meals: favoriteMeal);
       activePageTitle = tr('favorites', ref);
@@ -110,6 +114,8 @@ class _TapsScreenState extends ConsumerState<TapsScreen> {
               icon: const Icon(Icons.set_meal), label: tr('categories', ref)),
           BottomNavigationBarItem(
               icon: const Icon(Icons.star), label: tr('favorites', ref)),
+          BottomNavigationBarItem(
+              icon: const Icon(Icons.kitchen), label: tr('fridge', ref)),
         ],
       ),
       drawer: MainDrawer(onSelectscreen: _setScreen),
