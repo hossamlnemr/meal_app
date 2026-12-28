@@ -927,7 +927,7 @@ const List<Recipe> egyptianRecipes = [
     isFamous: true,
     isVegetarian: false,
     isVegan: false,
-    imageUrl: 'https://images.unsplash.com/photo-1599921841143-819065a55cc6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://hossamlnemr.github.io/meal_app/images/fatta.jpg',
     ingredients: [
       RecipeIngredient(name: 'لحم بقري', quantity: '1 كجم', substitutes: ['لحم ضأن']),
       RecipeIngredient(name: 'أرز', quantity: '2 كوب', substitutes: ['أرز بسمتي']),
