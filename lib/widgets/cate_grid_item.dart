@@ -30,37 +30,92 @@ class CategoryGridItem extends ConsumerWidget {
           ),
         );
       },
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            colors: [
-              category.color.withOpacity(0.54),
-              category.color.withOpacity(0.9),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              categoryTitle(category.id, ref.watch(localeProvider)),
-              style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // حجم الخط يتكيف مع عرض المربع على أي جهاز.
+          final titleSize = (constraints.maxWidth * 0.13).clamp(17.0, 30.0);
+          final countSize = (constraints.maxWidth * 0.075).clamp(12.0, 18.0);
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                // خلفية صورة مناسبة لنوع الوجبة، مع لون الفئة كبديل
+                // أثناء التحميل أو عند فشل الصورة.
+                if (category.imageUrl.isNotEmpty)
+                  Image.network(
+                    category.imageUrl,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, progress) =>
+                        progress == null
+                            ? child
+                            : Container(color: category.color),
+                    errorBuilder: (context, error, stackTrace) =>
+                        Container(color: category.color),
+                  )
+                else
+                  Container(color: category.color),
+                // تدرج غامق بلون الفئة عشان الكلام يفضل واضح
+                // فوق الصورة على أي مقاس شاشة.
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.black.withOpacity(0.62),
+                        category.color.withOpacity(0.28),
+                        Colors.transparent,
+                      ],
+                      stops: const [0.0, 0.55, 1.0],
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                    ),
                   ),
-            ),
-            const Spacer(),
-            Text(
-              '${filteredMeals.length} ${tr('x_meals', ref)}',
-              style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        categoryTitle(category.id, ref.watch(localeProvider)),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: titleSize,
+                          fontWeight: FontWeight.bold,
+                          shadows: const [
+                            Shadow(
+                              color: Colors.black54,
+                              blurRadius: 6,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${filteredMeals.length} ${tr('x_meals', ref)}',
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.92),
+                          fontSize: countSize,
+                          fontWeight: FontWeight.w600,
+                          shadows: const [
+                            Shadow(
+                              color: Colors.black54,
+                              blurRadius: 6,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
