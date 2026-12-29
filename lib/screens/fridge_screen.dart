@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:speech_to_text/speech_to_text.dart';
@@ -27,6 +28,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
   final SpeechToText _speech = SpeechToText();
   bool _speechReady = false;
   bool _listening = false;
+  bool _voiceErrorShown = false;
   String _heardText = '';
 
   @override
@@ -52,35 +54,64 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
     if (!_speechReady) {
       _speechReady = await _speech.initialize(
         onStatus: (status) {
-          if ((status == 'done' || status == 'notListening') && mounted) {
+          if (!mounted) return;
+          if (status == 'doneNoResult') {
+            setState(() => _listening = false);
+            if (_heardText.trim().isEmpty && !_voiceErrorShown) {
+              _showMessage(trWithLocale(
+                  'voice_no_speech', ref.read(localeProvider)));
+            }
+          } else if (status == 'done' || status == 'notListening') {
             setState(() => _listening = false);
           }
         },
-        onError: (_) {
-          if (mounted) setState(() => _listening = false);
+        onError: (error) {
+          if (!mounted) return;
+          setState(() => _listening = false);
+          _voiceErrorShown = true;
+          // أخطاء المتصفح على الويب: not-allowed لو الإذن مرفوض،
+          // وnetwork لو خدمة التعرف مش واصلة، وno-speech لو مفيش صوت.
+          final msg = error.errorMsg;
+          final key = (msg.contains('not-allowed') ||
+                  msg.contains('service-not-allowed') ||
+                  msg.contains('permission'))
+              ? 'mic_permission'
+              : msg.contains('network')
+                  ? 'voice_network'
+                  : msg.contains('no-speech') || msg.contains('no_match')
+                      ? 'voice_no_speech'
+                      : 'voice_unavailable';
+          _showMessage(trWithLocale(key, ref.read(localeProvider)));
         },
       );
     }
     if (!_speechReady) {
-      _showMessage(trWithLocale(
-          await _speech.hasPermission ? 'voice_unavailable' : 'mic_permission',
-          ref.read(localeProvider)));
+      // على الويب فشل التهيئة معناه المتصفح مش بيدعم التعرف على الصوت.
+      _showMessage(
+          trWithLocale('voice_unavailable', ref.read(localeProvider)));
       return;
     }
-    // العربية المصرية إن توفرت، وإلا أي عربية، وإلا الافتراضي.
-    final locales = await _speech.locales();
+    // على الويب locales() بترجع قائمة فاضية، فلازم نمرر العربية
+    // المصرية صراحة بصيغة BCP47 وإلا المتصفح يسمع بلغة تانية.
+    // على أندرويد نختار من اللغات المتاحة على الجهاز.
     String? localeId;
-    for (final locale in locales) {
-      if (locale.localeId == 'ar_EG') {
-        localeId = 'ar_EG';
-        break;
-      }
-      if (localeId == null && locale.localeId.startsWith('ar')) {
-        localeId = locale.localeId;
+    if (kIsWeb) {
+      localeId = 'ar-EG';
+    } else {
+      final locales = await _speech.locales();
+      for (final locale in locales) {
+        if (locale.localeId == 'ar_EG') {
+          localeId = 'ar_EG';
+          break;
+        }
+        if (localeId == null && locale.localeId.startsWith('ar')) {
+          localeId = locale.localeId;
+        }
       }
     }
     setState(() {
       _listening = true;
+      _voiceErrorShown = false;
       _heardText = '';
     });
     await _speech.listen(
