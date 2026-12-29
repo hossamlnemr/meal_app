@@ -46,10 +46,12 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           SliverPadding(
             padding: const EdgeInsets.all(12),
             sliver: SliverGrid(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 20,
-                crossAxisSpacing: 20,
+              // شبكة متكيفة: عدد الأعمدة وحجم المربعات يتغير
+              // تلقائيا مع عرض الشاشة على أي جهاز.
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 280,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 16,
                 childAspectRatio: 3 / 2,
               ),
               delegate: SliverChildBuilderDelegate(
