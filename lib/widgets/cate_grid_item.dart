@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meal_app/models/meal.dart';
@@ -43,15 +45,22 @@ class CategoryGridItem extends ConsumerWidget {
                 // خلفية صورة مناسبة لنوع الوجبة، مع لون الفئة كبديل
                 // أثناء التحميل أو عند فشل الصورة.
                 if (category.imageUrl.isNotEmpty)
-                  Image.network(
-                    category.imageUrl,
-                    fit: BoxFit.cover,
+                  // تشويش خفيف على الصورة عشان الكلام يبرز.
+                  ImageFiltered(
+                    imageFilter: ui.ImageFilter.blur(sigmaX: 1.6, sigmaY: 1.6),
+                    child: Transform.scale(
+                      scale: 1.06,
+                      child: Image.network(
+                        category.imageUrl,
+                        fit: BoxFit.cover,
                     loadingBuilder: (context, child, progress) =>
                         progress == null
                             ? child
                             : Container(color: category.color),
-                    errorBuilder: (context, error, stackTrace) =>
-                        Container(color: category.color),
+                        errorBuilder: (context, error, stackTrace) =>
+                            Container(color: category.color),
+                      ),
+                    ),
                   )
                 else
                   Container(color: category.color),
@@ -61,8 +70,8 @@ class CategoryGridItem extends ConsumerWidget {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        Colors.black.withOpacity(0.62),
-                        category.color.withOpacity(0.28),
+                        Colors.black.withOpacity(0.72),
+                        category.color.withOpacity(0.38),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.55, 1.0],
