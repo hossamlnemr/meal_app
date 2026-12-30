@@ -24,5 +24,29 @@
 <body>
   <script src="flutter_bootstrap.js" async></script>
 <script data-goatcounter="https://hossameldeenhassan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    // زر تثبيت التطبيق على الشاشة الرئيسية
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (window.matchMedia('(display-mode: standalone)').matches) return;
+      const btn = document.createElement('button');
+      btn.id = 'install-app-btn';
+      btn.textContent = 'ثبّت التطبيق على موبايلك';
+      btn.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9999;background:#CA09B7;color:#fff;border:none;border-radius:28px;padding:13px 26px;font-size:16px;font-weight:bold;font-family:sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;direction:rtl';
+      btn.onclick = async () => {
+        btn.remove();
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      };
+      document.body.appendChild(btn);
+    });
+    window.addEventListener('appinstalled', () => {
+      const btn = document.getElementById('install-app-btn');
+      if (btn) btn.remove();
+    });
+  </script>
 </body>
 </html>
