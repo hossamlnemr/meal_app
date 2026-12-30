@@ -83,6 +83,29 @@ class MealItem extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 6),
+                    if (meal.caloriesPer100 > 0)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 12,
+                          children: [
+                            Text(
+                              '${meal.caloriesPer100} ${trWithLocale('kcal', locale)} / ${trWithLocale('per_100g', locale)}',
+                              style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
+                            ),
+                            Text(
+                              '${trWithLocale('protein', locale)} ${meal.proteinPer100.toStringAsFixed(meal.proteinPer100 % 1 == 0 ? 0 : 1)} ${trWithLocale('gram', locale)}',
+                              style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
+                            ),
+                            if (meal.isHealthy)
+                              Text(
+                                trWithLocale('healthy_badge', locale),
+                                style: const TextStyle(color: Colors.lightGreenAccent, fontSize: 13, fontWeight: FontWeight.bold),
+                              ),
+                          ],
+                        ),
+                      ),
                     if (rating != null && rating! > 0)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),

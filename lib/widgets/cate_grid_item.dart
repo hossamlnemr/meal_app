@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meal_app/data/dummy_data.dart';
 import 'package:meal_app/models/meal.dart';
 import 'package:meal_app/providers/locale_provider.dart';
 import 'package:meal_app/screens/meals_screen.dart';
@@ -15,9 +16,13 @@ class CategoryGridItem extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final filteredMeals = availableMeals
-        .where((meal) => meal.categories.contains(category.id))
-        .toList();
+    // قسم الوجبات الصحية يعرض كل الوصفات الصحية من الملف الكبير،
+    // وباقي الأقسام تعرض المشهور فقط.
+    final filteredMeals = category.id == 'healthy'
+        ? healthyMeals
+        : availableMeals
+            .where((meal) => meal.categories.contains(category.id))
+            .toList();
 
     return InkWell(
       splashColor: Theme.of(context).primaryColor,
