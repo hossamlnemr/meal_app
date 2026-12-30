@@ -14,6 +14,7 @@ const availableCategories = [
   Category(id: 'c4', title: 'وجبات خفيفة', color: Colors.green, imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sambusak_filled_with_bulgarit_cheese_and_pesto%2C_covered_with_za%27atar.jpg/960px-Sambusak_filled_with_bulgarit_cheese_and_pesto%2C_covered_with_za%27atar.jpg'),
   Category(id: 'c5', title: 'حلويات', color: Colors.pink, imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Cheese_Soft_Konafah.jpg/960px-Cheese_Soft_Konafah.jpg'),
   Category(id: 'healthy', title: 'وجبات صحية', color: Colors.lightGreen, imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Salata_baladi.jpg/960px-Salata_baladi.jpg'),
+  Category(id: 'bakery', title: 'مخبوزات', color: Colors.brown, imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Croissant-newspaper-and-tea.jpg/960px-Croissant-newspaper-and-tea.jpg'),
   Category(id: 'c6', title: 'مشروبات', color: Colors.teal, imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Glass_of_Mango_Juice.jpg/960px-Glass_of_Mango_Juice.jpg'),
 ];
 
@@ -28,3 +29,9 @@ final List<Meal> healthyMeals = (egyptianRecipes
         .map((recipe) => recipe.toMeal())
         .toList()
       ..sort((a, b) => a.caloriesPer100.compareTo(b.caloriesPer100)));
+
+/// كل وصفات قسم المخبوزات من ملف الوصفات الكبير.
+final List<Meal> bakeryMeals = egyptianRecipes
+    .where((recipe) => recipe.isBakery)
+    .map((recipe) => recipe.toMeal())
+    .toList();
