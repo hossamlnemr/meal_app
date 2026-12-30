@@ -148,6 +148,7 @@ class Recipe {
     // حلويات ومشروبات من قسمها الأصلي في ملف البيانات.
     if (categoryId == 'c5') return const [MealType.dessert, MealType.snack];
     if (categoryId == 'c6') return const [MealType.drink, MealType.snack];
+    if (categoryId == 'c8') return const [MealType.breakfast, MealType.snack];
     // قسم فطار وعشا.
     if (categoryId == 'c3') {
       return const [MealType.breakfast, MealType.dinner];
@@ -192,6 +193,16 @@ class Recipe {
       ingredients.where((i) => !i.optional).toList();
 
 
+  /// من قسم المخبوزات: وصفات القسم الجديد أو مخبوزات موجودة أصلًا.
+  bool get isBakery {
+    if (categoryId == 'c8') return true;
+    const bakeryTitles = [
+      'فطير مشلتت', 'بان كيك', 'كيكة برتقال', 'كيكة شوكولاتة',
+      'سينابون', 'جلاش حلو', 'تشيز كيك', 'كريب حلو',
+    ];
+    return bakeryTitles.any(title.contains);
+  }
+
   /// قيم غذائية تقريبية لكل 100 جرام (سعرات، بروتين، كربوهيدرات، دهون)
   /// محسوبة من طبيعة الطبق وطريقة طهيه — تقدير إرشادي لا قياس معملي.
   ({int calories, double protein, double carbs, double fat}) get nutrition {
@@ -200,6 +211,22 @@ class Recipe {
     ({int calories, double protein, double carbs, double fat}) v(
             int c, double p, double cb, double f) =>
         (calories: c, protein: p, carbs: cb, fat: f);
+    // مخبوزات
+    if (categoryId == 'c8' || isBakery) {
+      if (has(['عيش بلدي'])) return v(260, 9, 52, 2);
+      if (has(['بقسماط'])) return v(390, 11, 68, 8);
+      if (has(['قرص'])) return v(330, 8, 50, 11);
+      if (has(['مناقيش'])) return v(300, 7, 42, 12);
+      if (has(['فطاير'])) return v(280, 10, 36, 10);
+      if (has(['دوناتس'])) return v(420, 6, 50, 22);
+      if (has(['براونيز'])) return v(430, 6, 52, 23);
+      if (has(['كوكيز'])) return v(460, 6, 62, 21);
+      if (has(['كرواسون بالشوكولاتة'])) return v(430, 7, 46, 24);
+      if (has(['كرواسون'])) return v(405, 8, 45, 21);
+      if (has(['مافن'])) return v(380, 7, 52, 16);
+      if (has(['كيكة'])) return v(340, 6, 50, 13);
+      return v(340, 7, 48, 13);
+    }
     // حلويات
     if (categoryId == 'c5') {
       if (has(['سلطة فواكه'])) return v(70, 1, 17, 0.5);
@@ -273,12 +300,14 @@ class Recipe {
     if (has(['جبنة قريش'])) return v(110, 11, 4, 5);
     if (has(['شوفان'])) return v(120, 4.5, 19, 3);
     if (has(['زبادي بالعسل'])) return v(130, 5, 16, 5);
-    if (has(['بيض'])) return v(165, 11, 3, 12);
+    if (has(['بيض بال', 'بيض أومليت', 'مهروسة بالبيض'])) return v(165, 11, 3, 12);
     if (has(['ملوخية'])) return v(75, 4.5, 6, 4);
     if (has(['سبانخ', 'بامية', 'فاصوليا', 'لوبيا', 'بسلة', 'قلقاس']))
       return v(95, 4, 13, 3);
     if (has(['مسقعة'])) return v(145, 3.5, 11, 10);
     if (has(['كشري'])) return v(165, 5, 29, 3.5);
+    if (has(['حمام محشي'])) return v(240, 20, 8, 14);
+    if (has(['بطاطس بالجبنة'])) return v(195, 6, 20, 10.5);
     if (has(['محشي', 'ورق عنب'])) return v(145, 3.5, 21, 5);
     if (has(['ممبار', 'كوارع'])) return v(230, 12, 14, 14);
     if (has(['كفتة أرز'])) return v(210, 12, 16, 11);
@@ -312,7 +341,7 @@ class Recipe {
   /// مناسبة للأنظمة الغذائية: سعرات ودهون معتدلة، غير مقلية،
   /// وليست حلويات أو مشروبات محلاة.
   bool get isHealthy {
-    if (categoryId == 'c5' || categoryId == 'c6') return false;
+    if (categoryId == 'c5' || categoryId == 'c6' || categoryId == 'c8') return false;
     final n = nutrition;
     if (n.calories > 200 || n.fat > 10) return false;
     final t = title;
@@ -334,6 +363,7 @@ class Recipe {
       categories: [
         ...mealTypes.map((m) => m.categoryId),
         if (isHealthy) 'healthy',
+        if (isBakery) 'bakery',
       ],
       title: title,
       imageUrl: imageUrl,
