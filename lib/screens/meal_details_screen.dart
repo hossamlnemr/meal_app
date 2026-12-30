@@ -113,6 +113,47 @@ ${trWithLocale('app_title', locale)} 🍴
               },
             ),
             const SizedBox(height: 14),
+            if (meal.caloriesPer100 > 0) ...[
+              Text(
+                tr('nutrition', ref),
+                style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
+              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Chip(label: Text('${tr('calories', ref)}: ${meal.caloriesPer100} ${tr('kcal', ref)}')),
+                    Chip(label: Text('${tr('protein', ref)}: ${meal.proteinPer100.toStringAsFixed(meal.proteinPer100 % 1 == 0 ? 0 : 1)} ${tr('gram', ref)}')),
+                    Chip(label: Text('${tr('carbs', ref)}: ${meal.carbsPer100.toStringAsFixed(meal.carbsPer100 % 1 == 0 ? 0 : 1)} ${tr('gram', ref)}')),
+                    Chip(label: Text('${tr('fat', ref)}: ${meal.fatPer100.toStringAsFixed(meal.fatPer100 % 1 == 0 ? 0 : 1)} ${tr('gram', ref)}')),
+                    if (meal.isHealthy)
+                      Chip(
+                        label: Text(tr('healthy_badge', ref)),
+                        backgroundColor: Colors.lightGreen.shade100,
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Text(
+                  tr('nutrition_note', ref),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+                      ),
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
             Text(
               tr('ingredients', ref),
               style: Theme.of(context).textTheme.titleLarge!.copyWith(

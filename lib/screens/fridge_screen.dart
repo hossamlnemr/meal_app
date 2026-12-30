@@ -330,7 +330,8 @@ class _SuggestionCard extends ConsumerWidget {
         subtitle: Text(
           '${recipe.mealTypeLabelFor(locale)} • ${recipe.tier.labelFor(locale)} • '
           '${recipe.method.labelFor(locale)} • ${recipe.durationMinutes} ${tr('minutes', ref)}\n'
-          '${missing.isEmpty ? tr('all_ingredients_available', ref) : '${tr('missing', ref)}: ${missing.map((i) => i.name).join(locale == 'ar' ? '، ' : ', ')}'}',
+          '${missing.isEmpty ? tr('all_ingredients_available', ref) : '${tr('missing', ref)}: ${missing.map((i) => i.name).join(locale == 'ar' ? '، ' : ', ')}'}\n'
+          '${recipe.nutrition.calories} ${tr('kcal', ref)} / ${tr('per_100g', ref)} • ${tr('protein', ref)} ${recipe.nutrition.protein.toStringAsFixed(recipe.nutrition.protein % 1 == 0 ? 0 : 1)} ${tr('gram', ref)}${recipe.isHealthy ? ' • ${tr('healthy_badge', ref)}' : ''}',
         ),
         isThreeLine: true,
         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
