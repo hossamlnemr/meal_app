@@ -12,6 +12,7 @@ const Map<String, Map<String, String>> translations = {
   'desserts': {'en': 'Desserts', 'ar': 'حلويات'},
   'drinks': {'en': 'Drinks', 'ar': 'مشروبات'},
   'healthy': {'en': 'Healthy Meals', 'ar': 'وجبات صحية'},
+  'bakery': {'en': 'Bakery', 'ar': 'مخبوزات'},
   'nutrition': {'en': 'Nutrition (approx. per 100g)', 'ar': 'القيم الغذائية (تقريبية لكل 100 جرام)'},
   'calories': {'en': 'Calories', 'ar': 'سعرات'},
   'protein': {'en': 'Protein', 'ar': 'بروتين'},
