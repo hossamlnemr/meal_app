@@ -27,6 +27,11 @@ class Meal {
     required this.isLactoseFree,
     required this.isVegan,
     required this.isVegetarian,
+    this.caloriesPer100 = 0,
+    this.proteinPer100 = 0,
+    this.carbsPer100 = 0,
+    this.fatPer100 = 0,
+    this.isHealthy = false,
   });
 
   final String id;
@@ -43,6 +48,15 @@ class Meal {
   final bool isVegan;
   final bool isVegetarian;
 
+  /// قيم غذائية تقريبية لكل 100 جرام.
+  final int caloriesPer100;
+  final double proteinPer100;
+  final double carbsPer100;
+  final double fatPer100;
+
+  /// مناسبة للأنظمة الغذائية (قليلة السعرات نسبيًا وغير مقلية).
+  final bool isHealthy;
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -58,6 +72,11 @@ class Meal {
       'isLactoseFree': isLactoseFree,
       'isVegan': isVegan,
       'isVegetarian': isVegetarian,
+      'caloriesPer100': caloriesPer100,
+      'proteinPer100': proteinPer100,
+      'carbsPer100': carbsPer100,
+      'fatPer100': fatPer100,
+      'isHealthy': isHealthy,
     };
   }
 
@@ -76,6 +95,11 @@ class Meal {
       isLactoseFree: json['isLactoseFree'] as bool,
       isVegan: json['isVegan'] as bool,
       isVegetarian: json['isVegetarian'] as bool,
+      caloriesPer100: (json['caloriesPer100'] as num?)?.toInt() ?? 0,
+      proteinPer100: (json['proteinPer100'] as num?)?.toDouble() ?? 0,
+      carbsPer100: (json['carbsPer100'] as num?)?.toDouble() ?? 0,
+      fatPer100: (json['fatPer100'] as num?)?.toDouble() ?? 0,
+      isHealthy: json['isHealthy'] as bool? ?? false,
     );
   }
 
