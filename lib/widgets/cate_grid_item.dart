@@ -20,9 +20,11 @@ class CategoryGridItem extends ConsumerWidget {
     // وباقي الأقسام تعرض المشهور فقط.
     final filteredMeals = category.id == 'healthy'
         ? healthyMeals
-        : availableMeals
-            .where((meal) => meal.categories.contains(category.id))
-            .toList();
+        : category.id == 'bakery'
+            ? bakeryMeals
+            : availableMeals
+                .where((meal) => meal.categories.contains(category.id))
+                .toList();
 
     return InkWell(
       splashColor: Theme.of(context).primaryColor,
