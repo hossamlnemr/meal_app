@@ -60,6 +60,7 @@ String categoryTitle(String categoryId, String locale) {
     'c4': 'snack',
     'c5': 'desserts',
     'c6': 'drinks',
+    'healthy': 'healthy',
   };
   final key = keys[categoryId];
   return key == null ? categoryId : trWithLocale(key, locale);
