@@ -67,6 +67,12 @@ class MainDrawer extends ConsumerWidget {
             titleKey: 'statistics',
             onTap: () => onSelectscreen('statistics'),
           ),
+          _buildDrawerItem(
+            context, ref,
+            icon: Icons.description_outlined,
+            titleKey: 'licenses',
+            onTap: () => onSelectscreen('licenses'),
+          ),
           const Spacer(),
           const Divider(),
           _buildDrawerItem(
