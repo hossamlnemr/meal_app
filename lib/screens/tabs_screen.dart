@@ -12,6 +12,7 @@ import 'package:meal_app/screens/meals_screen.dart';
 import 'package:meal_app/screens/search_screen.dart';
 import 'package:meal_app/screens/shopping_list_screen.dart';
 import 'package:meal_app/screens/statistics_screen.dart';
+import 'package:meal_app/screens/licenses_screen.dart';
 import 'package:meal_app/widgets/main_drawr.dart';
 
 import '../providers/filter_provider.dart';
@@ -53,6 +54,12 @@ class _TapsScreenState extends ConsumerState<TapsScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (ctx) => const StatisticsScreen()),
+        );
+        break;
+      case 'licenses':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (ctx) => const LicensesScreen()),
         );
         break;
       case 'theme':
