@@ -48,6 +48,11 @@ const Map<String, Map<String, String>> translations = {
   'shopping_list': {'en': 'Shopping List', 'ar': 'قائمة المشتريات'},
   'meal_planner': {'en': 'Meal Planner', 'ar': 'تخطيط الوجبات'},
   'statistics': {'en': 'Statistics', 'ar': 'الإحصائيات'},
+  'licenses': {'en': 'Licenses & Photo Credits', 'ar': 'التراخيص وحقوق الصور'},
+  'licenses_intro': {'en': 'This app is built with open-source libraries (MIT, BSD and Apache licenses) and the Cairo and Lato fonts under the SIL Open Font License. Dish photos come from Wikimedia Commons under free licenses, credited below.', 'ar': 'التطبيق مبني بمكتبات مفتوحة المصدر بتراخيص MIT وBSD وApache، وخطوط Cairo وLato بترخيص SIL Open Font License. وصور الأكلات من ويكيميديا كومنز بتراخيص حرة، وحقوق أصحابها مذكورة تحت.'},
+  'open_source_licenses': {'en': 'Open-source library licenses', 'ar': 'تراخيص المكتبات مفتوحة المصدر'},
+  'photo_credits': {'en': 'Photo credits', 'ar': 'حقوق الصور'},
+  'photo_credits_note': {'en': 'Each photo belongs to its author and is used under the license shown, via Wikimedia Commons.', 'ar': 'كل صورة ملك لصاحبها ومستخدمة بالترخيص المكتوب جنبها، من ويكيميديا كومنز.'},
   'toggle_theme': {'en': 'Toggle Theme', 'ar': 'تغيير المظهر'},
   'language': {'en': 'العربية', 'ar': 'English'},
 
